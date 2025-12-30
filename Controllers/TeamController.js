@@ -27,9 +27,12 @@ const create_Team = async (req, res) => {
 /* -------------------------------------------------------------------------- */
 /* 🟢 GET ALL TEAM MEMBERS */
 /* -------------------------------------------------------------------------- */
+
 const getAllTeam = async (req, res) => {
   try {
-    const team = await TeamModel.find().sort({ createdAt: -1 });
+    const team = await TeamModel
+      .find()
+      .sort({ index: 1 }); // ASC order
 
     res.status(200).json({
       status: true,
@@ -38,11 +41,12 @@ const getAllTeam = async (req, res) => {
     });
   } catch (error) {
     res.status(500).json({
-      msg: `Error fetching team members: ${error.message}`,
       status: false,
+      msg: `Error fetching team members: ${error.message}`,
     });
   }
-};
+}; 
+
 
 /* -------------------------------------------------------------------------- */
 /* 🟢 GET TEAM BY ID */
